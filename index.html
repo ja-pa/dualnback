@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dual N-Back Workshop</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="game.js"></script>
+</head>
+<body>
+<header><div class="top">
+  <a class="brand" href="#nastaveni"><i class="brand-icon" aria-hidden="true"></i> N-Back Workshop</a>
+  <nav aria-label="Hlavní navigace"><a href="#nastaveni">Trénink</a><a href="#vysledky">Výsledky</a><a href="#navod">Návod</a></nav>
+</div></header>
+<main>
+<p id="warning" role="status"></p>
+<section id="nastaveni">
+  <div class="heading"><h1>Tréninková dílna</h1><p id="today"></p></div>
+  <div class="setup">
+    <article class="preview panel">
+      <div class="panel-head"><h2 id="preview-title">Dual 2-back</h2><span>Náhled</span></div>
+      <div class="stage"><div class="grid" id="preview" aria-label="Náhled vybraných podnětů"></div></div>
+      <div class="keys" id="preview-keys"></div>
+    </article>
+    <div class="panel config">
+      <h2>Nastavení série</h2>
+      <label for="preset">Herní režim</label>
+      <select id="preset">
+        <option value="dual">Dual · poloha a zvuk</option>
+        <option value="triple">Triple · poloha, zvuk a barva</option>
+        <option value="position">Pouze poloha</option>
+        <option value="sound">Pouze zvuk</option>
+        <option value="custom">Vlastní kombinace</option>
+      </select>
+      <fieldset id="custom" hidden><legend>Sledované podněty</legend><div class="choices" id="choices"></div></fieldset>
+      <label for="progression">Obtížnost</label>
+      <select id="progression"><option value="auto">Automatická</option><option value="manual">Ruční</option></select>
+      <div class="fields"><div><label for="level">Úroveň N</label><select id="level"></select></div>
+        <div><label for="pace">Interval</label><select id="pace"><option value="2000">2 sekundy</option><option value="3000">3 sekundy</option><option value="4000">4 sekundy</option></select></div>
+      </div>
+      <p class="meta" id="count"></p>
+      <button class="primary" id="launch">Spustit sérii <kbd>Mezerník</kbd></button>
+    </div>
+  </div>
+</section>
+<section id="hra" hidden>
+  <div class="heading"><h1 id="mode"></h1><span id="status" role="status">Připraveno</span></div>
+  <div class="panel arena">
+    <div class="arena-tools"><button id="pause" disabled>Pauza <kbd>P</kbd></button><button id="minimal">Skrýt popisky <kbd>F8</kbd></button><button id="start">Spustit sérii</button></div>
+    <div class="stage"><div class="grid" id="grid" aria-label="Herní mřížka"></div><strong id="paused" hidden>Pauza</strong></div>
+    <div class="keys" id="actions"></div>
+  </div>
+</section>
+<section id="navod" hidden>
+  <div class="heading"><h1>Jak hrát</h1></div>
+  <article class="panel guide">
+    <h2>Najdi shodu o N kroků zpět</h2>
+    <p>V režimu Dual sleduj polohu čtverce a poslouchej písmeno. Prvních N kroků si zapamatuj. Potom porovnávej každý nový krok s tím, který nastal přesně o N kroků dříve.</p>
+    <h3>Vyzkoušej si Dual 2-back</h3>
+    <div class="frames" id="frames"></div>
+    <p><strong>Třetí krok porovnej s prvním.</strong> Čtverec se vrátil vlevo nahoru a opět zaznělo K. Stiskni <kbd>A</kbd> i <kbd>L</kbd>. Pokud se nic neshoduje, nech krok uplynout.</p>
+    <h3>Ovládání během série</h3>
+    <p><kbd>A</kbd> poloha · <kbd>L</kbd> zvuk · <kbd>F</kbd> barva · <kbd>T</kbd> tvar. Na telefonu klepni na odpovídající tlačítka. V režimu Triple sleduj také barvu čtverce. Tvary přidáš ve vlastní kombinaci.</p>
+    <p><kbd>P</kbd> pozastaví nebo obnoví sérii. <kbd>F8</kbd> skryje popisky a <kbd>Esc</kbd> ukončí rozehranou sérii.</p>
+    <p>V menu přepneš automatickou a ruční obtížnost klávesou <kbd>M</kbd>. V ručním režimu měníš úroveň pomocí <kbd>F1</kbd> a <kbd>F2</kbd>. Klávesa <kbd>G</kbd> mimo sérii otevře výsledky.</p>
+    <h3>Skóre a automatická obtížnost</h3>
+    <p>Každý podnět má šest shod ve dvaceti hodnocených krocích. Skóre podnětu je počet zásahů dělený součtem šesti shod a falešných poplachů. Výsledek série je průměr přes zapnuté podněty.</p>
+    <p>Od 80 % postoupíš o úroveň. Třetí výsledek pod 50 % na stejné úrovni ji sníží. Slabší série nemusí následovat po sobě. Každý režim má vlastní denní postup a nový den začíná na 2-back. V ručním režimu si N i tempo volíš sám.</p>
+    <a class="primary" href="#nastaveni">Připravit sérii</a>
+  </article>
+</section>
+<section id="vysledky" hidden>
+  <div class="heading"><h1>Výsledky tréninku</h1></div>
+  <p id="empty">Grafy se objeví po první dokončené sérii.</p>
+  <div id="charts" hidden>
+    <div class="results-grid">
+      <article class="panel report"><h2>Poslední série</h2><p id="last"></p><div id="bars"></div><p id="next"></p></article>
+      <article class="panel report"><h2>Vývoj skóre</h2><p>Posledních deset sérií od nejstarší.</p><div id="trend"></div></article>
+    </div>
+    <article class="panel report daily" id="daily-panel" hidden><h2>Denní průměr N</h2><p id="daily-caption"></p><div id="daily"></div></article>
+    <details><summary>Celá historie</summary><div id="results"></div></details><button id="export">Stáhnout historii CSV</button>
+  </div>
+  <a class="primary back" href="#nastaveni">Připravit další sérii</a>
+</section>
+</main></body></html>
