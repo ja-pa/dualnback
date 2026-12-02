@@ -94,6 +94,7 @@ summary { cursor: pointer; font-weight: 650; }
 :focus-visible { outline: 3px solid #4368e0; outline-offset: 3px; }
 @media (max-width: 720px) {
   .setup,.results-grid { grid-template-columns: 1fr; }
+  .config { grid-row: 1; }
   .preview .grid { width: 145px; margin: 15px auto; }
   .heading { margin-top: 22px; }
   .top { flex-wrap: wrap; padding-block: 9px; }
@@ -105,3 +106,69 @@ summary { cursor: pointer; font-weight: 650; }
   figure button { padding: 4px; }
 }
 .daily { margin-top: 18px; } .daily .bar { grid-template-columns: 7em 1fr 3em; }
+
+.game-menu { display: none; }
+@media (max-width: 720px), (pointer: coarse) {
+  button, .primary, nav a, .choices label, summary, select { min-height: 44px; }
+  nav a, .choices label { display: inline-flex; align-items: center; gap: 6px; }
+  .preview .panel-head, .preview .keys { flex-wrap: wrap; }
+  .top, main {
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+  }
+  main { padding-bottom: max(20px, env(safe-area-inset-bottom)); }
+  #launch kbd, .arena-tools kbd, .keys kbd { display: none; }
+  .game-open header { display: none; }
+  .game-open main {
+    height: 100vh;
+    height: 100dvh;
+    padding-top: max(6px, env(safe-area-inset-top));
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+  }
+  #hra { flex: 1; display: flex; flex-direction: column; }
+  #hra .heading { margin: 0 0 6px; gap: 8px; }
+  #mode { font-size: clamp(20px, 5vw, 29px); }
+  #status { margin-left: auto; font-size: 13px; }
+  .game-menu { display: inline-flex; min-height: 44px; align-items: center; color: var(--blue); }
+  .arena { flex: 1; }
+  .arena-tools { min-height: 0; padding: 6px 10px; }
+  .arena-tools button { font-size: 15px; }
+  .arena .stage { min-height: 120px; container-type: size; }
+  .arena .grid { width: min(76vw, 40vh, 360px); width: min(80cqw, 88cqh, 360px); margin: 0; }
+  #minimal { display: none; }
+  #actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 10px;
+    background: #f7f9fd;
+  }
+  #actions button {
+    justify-content: center;
+    min-height: 56px;
+    font-size: 18px;
+    color: #233fb0;
+    border-color: #9aabd4;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  #actions button:disabled { color: #62728c; border-color: #c4cdda; }
+  #actions button.marked { color: white; border-color: var(--blue); background: var(--blue); }
+  #actions button:only-child, #actions button:nth-child(3):last-child { grid-column: 1 / -1; }
+  body.focus #hra .heading, body.focus #pause, body.focus #start, body.focus #actions { visibility: visible; }
+}
+@media (orientation: landscape) and (max-height: 560px) and (max-width: 720px),
+       (orientation: landscape) and (max-height: 560px) and (pointer: coarse) {
+  .game-open header { display: none; }
+  #hra .heading { margin: 0 0 4px; }
+  .arena { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, 36%); grid-template-rows: auto 1fr; }
+  .arena .stage { grid-column: 1; grid-row: 1 / -1; }
+  .arena-tools, #actions { grid-column: 2; border-left: 1px solid var(--line); }
+  .arena-tools { align-content: center; justify-content: center; }
+  #start { margin-left: 0; }
+  #actions { align-content: center; border-top: 0; }
+  #actions button { min-height: 48px; }
+}

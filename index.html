@@ -2,7 +2,7 @@
 <html lang="cs">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Dual N-Back Workshop</title>
   <link rel="stylesheet" href="style.css">
   <script defer src="game.js"></script>
@@ -44,7 +44,7 @@
   </div>
 </section>
 <section id="hra" hidden>
-  <div class="heading"><h1 id="mode"></h1><span id="status" role="status">Připraveno</span></div>
+  <div class="heading"><a class="game-menu" href="#nastaveni" aria-label="Zpět do menu">Menu</a><h1 id="mode"></h1><span id="status" role="status">Připraveno</span></div>
   <div class="panel arena">
     <div class="arena-tools"><button id="pause" disabled>Pauza <kbd>P</kbd></button><button id="minimal">Skrýt popisky <kbd>F8</kbd></button><button id="start">Spustit sérii</button></div>
     <div class="stage"><div class="grid" id="grid" aria-label="Herní mřížka"></div><strong id="paused" hidden>Pauza</strong></div>
@@ -60,7 +60,7 @@
     <div class="frames" id="frames"></div>
     <p><strong>Třetí krok porovnej s prvním.</strong> Čtverec se vrátil vlevo nahoru a opět zaznělo K. Stiskni <kbd>A</kbd> i <kbd>L</kbd>. Pokud se nic neshoduje, nech krok uplynout.</p>
     <h3>Ovládání během série</h3>
-    <p><kbd>A</kbd> poloha · <kbd>L</kbd> zvuk · <kbd>F</kbd> barva · <kbd>T</kbd> tvar. Na telefonu klepni na odpovídající tlačítka. V režimu Triple sleduj také barvu čtverce. Tvary přidáš ve vlastní kombinaci.</p>
+    <p><kbd>A</kbd> poloha · <kbd>L</kbd> zvuk · <kbd>F</kbd> barva · <kbd>T</kbd> tvar. Na telefonu klepni na jméno podnětu pod mřížkou. Při hře na šířku jsou tlačítka vedle ní. Dvě shody můžeš označit současně dvěma prsty. V režimu Triple sleduj také barvu čtverce. Tvary přidáš ve vlastní kombinaci.</p>
     <p><kbd>P</kbd> pozastaví nebo obnoví sérii. <kbd>F8</kbd> skryje popisky a <kbd>Esc</kbd> ukončí rozehranou sérii.</p>
     <p>V menu přepneš automatickou a ruční obtížnost klávesou <kbd>M</kbd>. V ručním režimu měníš úroveň pomocí <kbd>F1</kbd> a <kbd>F2</kbd>. Klávesa <kbd>G</kbd> mimo sérii otevře výsledky.</p>
     <h3>Skóre a automatická obtížnost</h3>

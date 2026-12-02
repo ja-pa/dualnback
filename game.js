@@ -20,7 +20,8 @@ const positions = [0,1,2,3,5,6,7,8];
 const colors = ["#edb900","#315de4","#e44556","#159660"];
 const shapes = ["●","▲","■","★"];
 const letters = [..."CHKLQRST"];
-const clips = letters.map(letter => new Audio("audio/" + letter + ".wav"));
+// Keep using the player unlocked by the initial tap, including on later timed trials.
+const voice = new Audio();
 const key = "dualnback.v1";
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem(key)) || {}; }
@@ -112,10 +113,22 @@ function settings() {
     const button = document.createElement("button");
     keyLabel(button,id);
     button.disabled = true;
-    button.onclick = () => {
+    button.setAttribute("aria-pressed","false");
+    function respond() {
       if (!session || session.paused || button.disabled) return;
       session.answers[index] = true;
+      button.setAttribute("aria-pressed","true");
       button.classList.add("marked");
+    }
+    // A second finger can land before the first finger has lifted.
+    let handledOnContact = false;
+    button.onpointerdown = event => {
+      handledOnContact = event.pointerType === "touch";
+      if (handledOnContact) respond();
+    };
+    button.onclick = event => {
+      if (!handledOnContact || event.detail === 0) respond();
+      handledOnContact = false;
     };
     return button;
   });
@@ -173,11 +186,12 @@ for (const [index,cell,letter] of [[1,0,"K"],[2,7,"S"],[3,0,"K"]]) {
   el("frames").append(frame);
 }
 function playLetter(index) {
-  clips.forEach(clip => clip.pause());
-  const clip = clips[index];
-  clip.currentTime = 0;
+  voice.pause();
+  const src = "audio/" + letters[index] + ".wav";
+  if (voice.getAttribute("src") !== src) voice.src = src;
+  else voice.currentTime = 0;
   const current = session;
-  clip.play().catch(error => {
+  voice.play().catch(error => {
     if (error.name === "AbortError" || session !== current) return;
     if (session) stop("Série přerušena");
     el("warning").textContent = "Přehrávání zvuku se nezdařilo.";
@@ -268,9 +282,13 @@ function stop(message) {
   clearTimeout(nextTimer);
   clearTimeout(flashTimer);
   session = null;
-  clips.forEach(clip => clip.pause());
+  voice.pause();
   tiles.forEach(clearCue);
-  controls.forEach(button => {button.disabled = true; button.classList.remove("marked");});
+  controls.forEach(button => {
+    button.disabled = true;
+    button.setAttribute("aria-pressed","false");
+    button.classList.remove("marked");
+  });
   setQuiet(false);
   el("paused").hidden = true;
   el("pause").disabled = true;
@@ -298,7 +316,7 @@ function pauseResume() {
     s.flash = Math.max(0,s.flashEnd-now);
     clearTimeout(nextTimer);
     clearTimeout(flashTimer);
-    s.audio = clips.find(clip => !clip.paused);
+    s.audio = voice.paused ? null : voice;
     s.audio?.pause();
     s.paused = true;
     setQuiet(false);
@@ -340,6 +358,7 @@ function advance() {
   s.answers = active.map(() => false);
   controls.forEach(button => {
     button.disabled = s.index < s.n;
+    button.setAttribute("aria-pressed","false");
     button.classList.remove("marked");
   });
   showTrialStatus();
@@ -406,6 +425,7 @@ document.addEventListener("visibilitychange",() => {
 function navigate() {
   const pages = ["hra","nastaveni","navod","vysledky"];
   const page = pages.includes(location.hash.slice(1)) ? location.hash.slice(1) : "nastaveni";
+  document.body.classList.toggle("game-open",page === "hra");
   if (page !== "hra") {
     if (session) stop("Série přerušena");
     setQuiet(false);
